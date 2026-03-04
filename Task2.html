@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Stopwatch</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.container{
+    background:white;
+    width:380px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+.display{
+    font-size:42px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin:20px 0;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+button{
+    flex:1;
+    margin:5px;
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.start{
+    background:#2ecc71;
+    color:white;
+}
+.pause{
+    background:#f39c12;
+    color:white;
+}
+.reset{
+    background:#e74c3c;
+    color:white;
+}
+.lap{
+    background:#3498db;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.lap-container{
+    max-height:150px;
+    overflow-y:auto;
+    text-align:left;
+    border-top:1px solid #ddd;
+    padding-top:10px;
+}
+
+.lap-item{
+    display:flex;
+    justify-content:space-between;
+    padding:6px 0;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Stopwatch</h1>
+    <div class="display" id="display">00:00:00.000</div>
+
+    <div class="buttons">
+        <button id="startPauseBtn" class="start">Start</button>
+        <button id="lapBtn" class="lap" disabled>Lap</button>
+        <button id="resetBtn" class="reset" disabled>Reset</button>
+    </div>
+
+    <div class="lap-container" id="laps"></div>
+</div>
+
+<script>
+let startTime = 0;
+let elapsedTime = 0;
+let timerInterval;
+let running = false;
+let lapCount = 0;
+
+const display = document.getElementById("display");
+const startPauseBtn = document.getElementById("startPauseBtn");
+const lapBtn = document.getElementById("lapBtn");
+const resetBtn = document.getElementById("resetBtn");
+const lapsContainer = document.getElementById("laps");
+
+function formatTime(time){
+    let hours = Math.floor(time / 3600000);
+    let minutes = Math.floor((time % 3600000) / 60000);
+    let seconds = Math.floor((time % 60000) / 1000);
+    let milliseconds = Math.floor(time % 1000);
+
+    return (
+        (hours < 10 ? "0" + hours : hours) + ":" +
+        (minutes < 10 ? "0" + minutes : minutes) + ":" +
+        (seconds < 10 ? "0" + seconds : seconds) + "." +
+        milliseconds.toString().padStart(3, '0')
+    );
+}
+
+function updateTime(){
+    elapsedTime = performance.now() - startTime;
+    display.textContent = formatTime(elapsedTime);
+}
+
+startPauseBtn.addEventListener("click", function(){
+    if(!running){
+        startTime = performance.now() - elapsedTime;
+        timerInterval = setInterval(updateTime, 10);
+        running = true;
+        startPauseBtn.textContent = "Pause";
+        startPauseBtn.classList.remove("start");
+        startPauseBtn.classList.add("pause");
+        lapBtn.disabled = false;
+        resetBtn.disabled = false;
+    } else {
+        clearInterval(timerInterval);
+        running = false;
+        startPauseBtn.textContent = "Start";
+        startPauseBtn.classList.remove("pause");
+        startPauseBtn.classList.add("start");
+    }
+});
+
+lapBtn.addEventListener("click", function(){
+    if(running){
+        lapCount++;
+        const lapItem = document.createElement("div");
+        lapItem.classList.add("lap-item");
+        lapItem.innerHTML = `<span>Lap ${lapCount}</span><span>${formatTime(elapsedTime)}</span>`;
+        lapsContainer.prepend(lapItem);
+    }
+});
+
+resetBtn.addEventListener("click", function(){
+    clearInterval(timerInterval);
+    running = false;
+    elapsedTime = 0;
+    lapCount = 0;
+    display.textContent = "00:00:00.000";
+    lapsContainer.innerHTML = "";
+    startPauseBtn.textContent = "Start";
+    startPauseBtn.classList.remove("pause");
+    startPauseBtn.classList.add("start");
+    lapBtn.disabled = true;
+    resetBtn.disabled = true;
+});
+</script>
+
+</body>
+</html>

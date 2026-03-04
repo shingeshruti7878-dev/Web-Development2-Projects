@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.weather-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    width: 350px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+.search-box button {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.temp {
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+.details {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.toggle {
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.loading {
+    display: none;
+}
+
+.error {
+    color: yellow;
+    font-size: 14px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="weather-container">
+    <h2>Weather App</h2>
+
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button onclick="getWeather()">Search</button>
+    </div>
+
+    <div class="loading" id="loading">Loading...</div>
+    <div class="error" id="error"></div>
+
+    <h3 id="cityName"></h3>
+    <div class="temp" id="temperature"></div>
+    <div id="condition"></div>
+
+    <div class="details">
+        <p id="feelsLike"></p>
+        <p id="humidity"></p>
+        <p id="wind"></p>
+    </div>
+
+    <div class="toggle" onclick="toggleUnit()">Switch °C / °F</div>
+</div>
+
+<script>
+const apiKey = "YOUR_API_KEY_HERE";
+let currentUnit = "metric";
+let currentCity = "";
+
+function getWeather() {
+    const city = document.getElementById("cityInput").value;
+    if (!city) return;
+
+    currentCity = city;
+    fetchWeather(city);
+}
+
+function fetchWeather(city) {
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("error").innerText = "";
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=${currentUnit}&appid=${apiKey}`)
+        .then(response => {
+            if (!response.ok) throw new Error("City not found");
+            return response.json();
+        })
+        .then(data => {
+            displayWeather(data);
+            document.getElementById("loading").style.display = "none";
+        })
+        .catch(error => {
+    document.getElementById("error").innerText = 
+    "City not found. Please enter a valid city name like Pune, IN";
+    document.getElementById("loading").style.display = "none";
+});
+}
+
+function displayWeather(data) {
+    document.getElementById("cityName").innerText = data.name + ", " + data.sys.country;
+    document.getElementById("temperature").innerText = Math.round(data.main.temp) + (currentUnit === "metric" ? "°C" : "°F");
+    document.getElementById("condition").innerText = data.weather[0].description;
+    document.getElementById("feelsLike").innerText = "Feels Like: " + Math.round(data.main.feels_like) + (currentUnit === "metric" ? "°C" : "°F");
+    document.getElementById("humidity").innerText = "Humidity: " + data.main.humidity + "%";
+    document.getElementById("wind").innerText = "Wind Speed: " + data.wind.speed + (currentUnit === "metric" ? " m/s" : " mph");
+}
+
+function toggleUnit() {
+    currentUnit = currentUnit === "metric" ? "imperial" : "metric";
+    if (currentCity) fetchWeather(currentCity);
+}
+
+window.onload = function() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=${currentUnit}&appid=${apiKey}`)
+                .then(response => response.json())
+                .then(data => {
+                    currentCity = data.name;
+                    displayWeather(data);
+                });
+        });
+    }
+}
+</script>
+
+</body>
+</html>

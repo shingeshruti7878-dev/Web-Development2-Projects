@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODIGY PROTEC | Digital Security & Technology</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:transparent;
+    transition:0.4s;
+    z-index:1000;
+}
+nav.scrolled{
+    background:#0a0a0a;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+.logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:bold;
+}
+nav ul{
+    list-style:none;
+    display:flex;
+}
+nav ul li{
+    margin-left:25px;
+}
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:0.3s;
+}
+nav ul li a:hover{
+    color:#00d9ff;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+.hero h1{
+    font-size:48px;
+}
+.hero p{
+    margin-top:15px;
+    max-width:600px;
+    font-size:18px;
+}
+.hero .btn{
+    margin-top:25px;
+}
+.btn a{
+    text-decoration:none;
+    padding:12px 25px;
+    margin:10px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+.primary{
+    background:#00d9ff;
+    color:black;
+}
+.primary:hover{
+    background:white;
+}
+.secondary{
+    border:2px solid #00d9ff;
+    color:#00d9ff;
+}
+.secondary:hover{
+    background:#00d9ff;
+    color:black;
+}
+
+/* SECTIONS */
+section{
+    padding:80px 8%;
+}
+section h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:32px;
+}
+
+/* ABOUT */
+.about p{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    line-height:1.6;
+}
+
+/* SERVICES */
+.services-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.card{
+    background:#f4f4f4;
+    padding:25px;
+    border-radius:10px;
+    transition:0.3s;
+    text-align:center;
+}
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+.card h3{
+    margin-bottom:15px;
+}
+
+/* CONTACT */
+.contact form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+}
+.contact input, .contact textarea{
+    margin:10px 0;
+    padding:12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+.contact button{
+    padding:12px;
+    background:#00d9ff;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:6px;
+}
+.contact button:hover{
+    background:black;
+    color:white;
+}
+
+/* FOOTER */
+footer{
+    background:#0a0a0a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+    <div class="logo">PRODIGY PROTEC</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h1>Secure Your Digital Future</h1>
+    <p>PRODIGY PROTEC delivers reliable cybersecurity, modern web solutions, and cloud services designed to protect and grow your business.</p>
+    <div class="btn">
+        <a href="#services" class="primary">Our Services</a>
+        <a href="#contact" class="secondary">Get in Touch</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+        PRODIGY PROTEC is a technology-driven company focused on cybersecurity, web development,
+        and innovative IT solutions. We help startups, businesses, and enterprises build secure
+        digital systems with high performance and reliability.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="services-container">
+        <div class="card">
+            <h3>Cyber Security</h3>
+            <p>Advanced protection solutions to safeguard your data and infrastructure.</p>
+        </div>
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Modern responsive websites tailored to your business needs.</p>
+        </div>
+        <div class="card">
+            <h3>App Development</h3>
+            <p>High-performance mobile and web applications with modern UI/UX.</p>
+        </div>
+        <div class="card">
+            <h3>Cloud Solutions</h3>
+            <p>Secure cloud integration and scalable hosting solutions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 PRODIGY PROTEC | All Rights Reserved
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener("scroll", function(){
+    document.getElementById("navbar")
+    .classList.toggle("scrolled", window.scrollY > 50);
+});
+
+// Fake form submit
+function submitForm(e){
+    e.preventDefault();
+    alert("Thank you! We will contact you soon.");
+}
+</script>
+
+</body>
+</html>
